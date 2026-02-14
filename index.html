@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Wolfpack 101 | Cub Scout Adventure Hub</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Merriweather:wght@400;700&family=Permanent+Marker&display=swap');
+
+:root {
+  --gold: #D4A017;
+  --gold-light: #F0C040;
+  --gold-dark: #A07810;
+  --navy: #1A2332;
+  --navy-light: #243044;
+  --navy-mid: #1E2940;
+  --red: #C0392B;
+  --red-dark: #922B21;
+  --green: #27AE60;
+  --green-dark: #1E8449;
+  --brown: #5D4037;
+  --brown-light: #795548;
+  --cream: #FFF8E7;
+  --badge-bronze: #CD7F32;
+  --badge-silver: #C0C0C0;
+  --badge-gold: #FFD700;
+  --badge-diamond: #B9F2FF;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Merriweather', Georgia, serif;
+  background: var(--navy);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER / HERO ===== */
+.hero {
+  background: linear-gradient(170deg, var(--navy) 0%, var(--navy-light) 40%, var(--brown) 100%);
+  padding: 20px 16px 30px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 4px solid var(--gold);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(212,160,23,0.08) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(192,57,43,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-badge {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 42px;
+  box-shadow: 0 0 20px rgba(212,160,23,0.3);
+  position: relative;
+}
+.hero h1 {
+  font-family: 'Permanent Marker', cursive;
+  font-size: 2.2em;
+  color: var(--gold);
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+  letter-spacing: 2px;
+  line-height: 1.1;
+}
+.hero h2 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 400;
+  font-size: 0.95em;
+  color: var(--cream);
+  opacity: 0.8;
+  margin-top: 6px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+.hero .pack-info {
+  font-size: 0.75em;
+  color: var(--gold-light);
+  margin-top: 8px;
+  font-family: 'Oswald', sans-serif;
+  letter-spacing: 1px;
+}
+
+/* ===== PROGRESS DASHBOARD ===== */
+.progress-dash {
+  background: var(--navy-light);
+  padding: 20px 16px;
+  border-bottom: 2px solid rgba(212,160,23,0.2);
+}
+.progress-dash h3 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--gold);
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.rank-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.rank-icon {
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+  background: var(--navy);
+  flex-shrink: 0;
+}
+.rank-bar-wrap {
+  flex: 1;
+}
+.rank-bar-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85em;
+  color: var(--cream);
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+.rank-bar {
+  height: 18px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(212,160,23,0.3);
+}
+.rank-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
+  border-radius: 9px;
+  transition: width 0.6s ease;
+  position: relative;
+}
+.rank-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  background: rgba(255,255,255,0.15);
+  border-radius: 9px 9px 0 0;
+}
+
+/* ===== STATS ROW ===== */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.stat-box {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 8px;
+  padding: 10px 6px;
+  text-align: center;
+}
+.stat-box .num {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1.5em;
+  color: var(--gold);
+  font-weight: 700;
+}
+.stat-box .label {
+  font-size: 0.6em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255,248,231,0.6);
+  font-family: 'Oswald', sans-serif;
+  margin-top: 2px;
+}
+
+/* ===== TAB NAV ===== */
+.tab-nav {
+  display: flex;
+  background: var(--navy);
+  border-bottom: 2px solid var(--gold-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-btn {
+  flex: 1;
+  min-width: 80px;
+  padding: 12px 8px 10px;
+  background: none;
+  border: none;
+  color: rgba(255,248,231,0.5);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7em;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s;
+  white-space: nowrap;
+  text-align: center;
+}
+.tab-btn.active {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+  background: rgba(212,160,23,0.05);
+}
+.tab-btn .tab-icon {
+  display: block;
+  font-size: 1.6em;
+  margin-bottom: 2px;
+}
+
+/* ===== TAB PANELS ===== */
+.tab-panel { display: none; padding: 16px; }
+.tab-panel.active { display: block; }
+
+/* ===== ADVENTURE CARDS ===== */
+.section-title {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--gold);
+  font-size: 1.3em;
+  margin: 20px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid rgba(212,160,23,0.3);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title:first-child { margin-top: 0; }
+
+.adventure-card {
+  background: var(--navy-light);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 12px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.adventure-card.completed {
+  border-color: var(--green);
+  box-shadow: 0 0 10px rgba(39,174,96,0.15);
+}
+.adventure-header {
+  display: flex;
+  align-items: center;
+  padding: 14px 16px;
+  cursor: pointer;
+  gap: 12px;
+  user-select: none;
+}
+.adventure-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+  border: 2px solid rgba(212,160,23,0.3);
+  background: var(--navy);
+}
+.adventure-card.completed .adventure-icon {
+  border-color: var(--green);
+  background: rgba(39,174,96,0.15);
+}
+.adventure-info {
+  flex: 1;
+}
+.adventure-name {
+  font-family: 'Oswald', sans-serif;
+  font-size: 1em;
+  font-weight: 600;
+  color: var(--cream);
+}
+.adventure-type {
+  font-size: 0.7em;
+  color: var(--gold);
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+.adventure-check {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid rgba(212,160,23,0.4);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all 0.3s;
+  background: transparent;
+  color: transparent;
+  font-size: 14px;
+}
+.adventure-card.completed .adventure-check {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+.adventure-chevron {
+  color: rgba(255,248,231,0.3);
+  font-size: 18px;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+}
+.adventure-card.expanded .adventure-chevron {
+  transform: rotate(180deg);
+}
+
+.adventure-body {
+  display: none;
+  padding: 0 16px 16px;
+  border-top: 1px solid rgba(212,160,23,0.1);
+}
+.adventure-card.expanded .adventure-body {
+  display: block;
+}
+.adventure-desc {
+  font-size: 0.85em;
+  line-height: 1.6;
+  color: rgba(255,248,231,0.7);
+  margin-bottom: 12px;
+}
+.req-list {
+  list-style: none;
+  margin: 0;
+}
+.req-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.82em;
+  line-height: 1.5;
+}
+.req-check {
+  width: 22px; height: 22px;
+  border-radius: 4px;
+  border: 2px solid rgba(212,160,23,0.3);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  margin-top: 1px;
+  transition: all 0.2s;
+  background: transparent;
+  font-size: 12px;
+  color: transparent;
+}
+.req-check.checked {
+  border-color: var(--green);
+  background: var(--green);
+  color: white;
+}
+.req-text { flex: 1; color: rgba(255,248,231,0.8); }
+.req-text.done { text-decoration: line-through; opacity: 0.5; }
+
+/* FUN IDEAS */
+.fun-ideas {
+  background: rgba(212,160,23,0.06);
+  border: 1px dashed rgba(212,160,23,0.3);
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 12px;
+}
+.fun-ideas h4 {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--gold);
+  font-size: 0.9em;
+  margin-bottom: 6px;
+}
+.fun-ideas p {
+  font-size: 0.78em;
+  line-height: 1.6;
+  color: rgba(255,248,231,0.65);
+}
+
+/* ===== SAFETY TAB ===== */
+.safety-card {
+  background: var(--navy-light);
+  border: 1px solid rgba(192,57,43,0.3);
+  border-left: 4px solid var(--red);
+  border-radius: 0 8px 8px 0;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+}
+.safety-card h4 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--red);
+  font-size: 0.95em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.safety-card p {
+  font-size: 0.8em;
+  line-height: 1.6;
+  color: rgba(255,248,231,0.7);
+}
+.safety-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--gold);
+  font-size: 0.78em;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== FUN ZONE ===== */
+.fun-card {
+  background: linear-gradient(135deg, var(--navy-light) 0%, var(--brown) 100%);
+  border: 2px solid rgba(212,160,23,0.2);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.fun-card:hover, .fun-card:active {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.fun-card .fun-emoji {
+  font-size: 2.5em;
+  margin-bottom: 8px;
+}
+.fun-card h4 {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--gold);
+  font-size: 1.1em;
+}
+.fun-card p {
+  font-size: 0.78em;
+  color: rgba(255,248,231,0.6);
+  margin-top: 6px;
+}
+
+/* ===== LEADER TOOLS ===== */
+.leader-section {
+  background: var(--navy-light);
+  border: 1px solid rgba(212,160,23,0.15);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.leader-section h4 {
+  font-family: 'Oswald', sans-serif;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+  font-size: 0.9em;
+}
+.leader-btn {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(212,160,23,0.08);
+  border: 1px solid rgba(212,160,23,0.2);
+  border-radius: 8px;
+  color: var(--cream);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85em;
+  text-align: left;
+  cursor: pointer;
+  margin-bottom: 8px;
+  transition: all 0.2s;
+}
+.leader-btn:hover, .leader-btn:active {
+  background: rgba(212,160,23,0.15);
+  border-color: var(--gold);
+}
+
+/* ===== BELT SYSTEM ===== */
+.belt-track {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 0;
+  -webkit-overflow-scrolling: touch;
+}
+.belt-track::-webkit-scrollbar { display: none; }
+.belt-item {
+  flex-shrink: 0;
+  width: 80px;
+  text-align: center;
+}
+.belt-color {
+  width: 60px; height: 14px;
+  border-radius: 7px;
+  margin: 0 auto 6px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.belt-item .belt-label {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.65em;
+  color: rgba(255,248,231,0.6);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.belt-item .belt-req {
+  font-size: 0.6em;
+  color: var(--gold);
+  margin-top: 2px;
+}
+.belt-item.earned .belt-label { color: var(--gold); }
+.belt-item.earned .belt-color { box-shadow: 0 0 8px rgba(212,160,23,0.4); }
+
+/* ===== JOKE OF THE DAY ===== */
+.joke-box {
+  background: rgba(212,160,23,0.06);
+  border: 2px solid rgba(212,160,23,0.2);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.joke-box .joke-q {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--gold);
+  font-size: 1.1em;
+  margin-bottom: 12px;
+}
+.joke-reveal-btn {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 8px 24px;
+  border-radius: 20px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.joke-answer {
+  display: none;
+  font-family: 'Permanent Marker', cursive;
+  color: var(--green);
+  font-size: 1em;
+  margin-top: 12px;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.8);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal-box {
+  background: var(--navy-light);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.modal-box h3 {
+  font-family: 'Permanent Marker', cursive;
+  color: var(--gold);
+  font-size: 1.3em;
+  margin-bottom: 12px;
+}
+.modal-box p {
+  font-size: 0.85em;
+  line-height: 1.6;
+  color: rgba(255,248,231,0.8);
+  margin-bottom: 16px;
+}
+.modal-close {
+  background: var(--gold);
+  color: var(--navy);
+  border: none;
+  padding: 10px 30px;
+  border-radius: 20px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9em;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy);
+  border-top: 2px solid rgba(212,160,23,0.2);
+  padding: 20px 16px;
+  text-align: center;
+}
+.footer p {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7em;
+  color: rgba(255,248,231,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+.footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (min-width: 600px) {
+  .tab-panel { padding: 24px; max-width: 700px; margin: 0 auto; }
+  .hero h1 { font-size: 2.8em; }
+  .stats-row { gap: 12px; }
+  .progress-dash { padding: 24px; }
+  .progress-dash > * { max-width: 700px; margin-left: auto; margin-right: auto; }
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.adventure-card { animation: fadeIn 0.4s ease both; }
+.adventure-card:nth-child(2) { animation-delay: 0.05s; }
+.adventure-card:nth-child(3) { animation-delay: 0.1s; }
+.adventure-card:nth-child(4) { animation-delay: 0.15s; }
+.adventure-card:nth-child(5) { animation-delay: 0.2s; }
+.adventure-card:nth-child(6) { animation-delay: 0.25s; }
+
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+.celebration { animation: pulse 0.5s ease 3; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🐺</div>
+  <h1>WOLFPACK 101</h1>
+  <h2>Cub Scout Adventure Hub</h2>
+  <div class="pack-info">Pack 101 • Gilbert, AZ • Bear Rank • 3rd Grade</div>
+</div>
+
+<!-- PROGRESS DASHBOARD -->
+<div class="progress-dash">
+  <h3>🎯 Bear Rank Progress</h3>
+  <div class="rank-progress">
+    <div class="rank-icon">🐻</div>
+    <div class="rank-bar-wrap">
+      <div class="rank-bar-label">
+        <span>Bear Badge</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="rank-bar">
+        <div class="rank-bar-fill" id="progressBar" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="num" id="statRequired">0/6</div>
+      <div class="label">Required</div>
+    </div>
+    <div class="stat-box">
+      <div class="num" id="statElective">0/2</div>
+      <div class="label">Elective</div>
+    </div>
+    <div class="stat-box">
+      <div class="num" id="statTotal">0</div>
+      <div class="label">Completed</div>
+    </div>
+    <div class="stat-box">
+      <div class="num" id="statReqs">0</div>
+      <div class="label">Reqs Done</div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<nav class="tab-nav">
+  <button class="tab-btn active" data-tab="adventures"><span class="tab-icon">🏕️</span>Adventures</button>
+  <button class="tab-btn" data-tab="safety"><span class="tab-icon">🛡️</span>Safety</button>
+  <button class="tab-btn" data-tab="funzone"><span class="tab-icon">🎉</span>Fun Zone</button>
+  <button class="tab-btn" data-tab="leader"><span class="tab-icon">📋</span>Leader</button>
+  <button class="tab-btn" data-tab="belts"><span class="tab-icon">🥋</span>Belts</button>
+</nav>
+
+<!-- ===== ADVENTURES TAB ===== -->
+<div class="tab-panel active" id="tab-adventures">
+
+  <div class="section-title">⭐ Required Adventures (Complete All 6)</div>
+  <div id="required-adventures"></div>
+
+  <div class="section-title">🎒 Elective Adventures (Complete At Least 2)</div>
+  <div id="elective-adventures"></div>
+
+  <div class="section-title">🎯 Special Elective Adventures</div>
+  <p style="font-size:0.8em; color:rgba(255,248,231,0.5); margin-bottom:12px; font-style:italic;">
+    These can only be completed at approved events with qualified instructors.
+  </p>
+  <div id="special-adventures"></div>
+</div>
+
+<!-- ===== SAFETY TAB ===== -->
+<div class="tab-panel" id="tab-safety">
+  <div class="section-title">🛡️ Guide to Safe Scouting</div>
+  <p style="font-size:0.82em; color:rgba(255,248,231,0.6); margin-bottom:16px;">
+    Reference from <a href="https://www.scouting.org/health-and-safety/gss/toc/" style="color:var(--gold)" target="_blank">Scouting America's GSS</a>. Every leader and parent should know this.
+  </p>
+
+  <div id="safety-cards"></div>
+</div>
+
+<!-- ===== FUN ZONE TAB ===== -->
+<div class="tab-panel" id="tab-funzone">
+  <div class="section-title">🎉 Wolfpack Fun Zone</div>
+  
+  <div class="joke-box" id="jokeBox">
+    <div class="joke-q" id="jokeQ"></div>
+    <button class="joke-reveal-btn" id="jokeBtn" onclick="revealJoke()">REVEAL ANSWER!</button>
+    <div class="joke-answer" id="jokeA"></div>
+  </div>
+
+  <div class="fun-card" onclick="showModal('scoutTrivia')">
+    <div class="fun-emoji">🧠</div>
+    <h4>Scout Trivia Challenge</h4>
+    <p>Test your Scouting knowledge!</p>
+  </div>
+
+  <div class="fun-card" onclick="showModal('campfireSong')">
+    <div class="fun-emoji">🔥</div>
+    <h4>Campfire Song Starter</h4>
+    <p>Get a random song to lead at the next campfire</p>
+  </div>
+
+  <div class="fun-card" onclick="showModal('scoutCheer')">
+    <div class="fun-emoji">📢</div>
+    <h4>Random Scout Cheer</h4>
+    <p>Need a cheer for your den meeting? Tap here!</p>
+  </div>
+
+  <div class="fun-card" onclick="showModal('natureFact')">
+    <div class="fun-emoji">🦎</div>
+    <h4>Arizona Nature Fact</h4>
+    <p>Cool facts about Gilbert & AZ wildlife</p>
+  </div>
+
+  <div class="fun-card" onclick="window.open('https://wolfpack101.com','_blank')">
+    <div class="fun-emoji">🧭</div>
+    <h4>Compass Adventure</h4>
+    <p>Launch the Wolfpack 101 Navigation Course!</p>
+  </div>
+</div>
+
+<!-- ===== LEADER TAB ===== -->
+<div class="tab-panel" id="tab-leader">
+  <div class="section-title">📋 Leader & Parent Tools</div>
+
+  <div class="leader-section">
+    <h4>Quick Actions</h4>
+    <button class="leader-btn" onclick="exportProgress()">📊 Export Progress Report</button>
+    <button class="leader-btn" onclick="resetProgress()">🔄 Reset All Progress</button>
+    <button class="leader-btn" onclick="showModal('meetingPlan')">📝 Den Meeting Planner</button>
+    <button class="leader-btn" onclick="window.open('https://www.scouting.org/programs/cub-scouts/adventures/bear/','_blank')">🔗 Official Bear Adventures Page</button>
+    <button class="leader-btn" onclick="window.open('https://www.scouting.org/health-and-safety/gss/toc/','_blank')">🔗 Guide to Safe Scouting</button>
+  </div>
+
+  <div class="leader-section">
+    <h4>Activity Ideas Already Completed</h4>
+    <div id="completedLog" style="font-size:0.8em; color:rgba(255,248,231,0.6);">
+      Loading completed activities...
+    </div>
+  </div>
+
+  <div class="leader-section">
+    <h4>Pack 101 Quick Links</h4>
+    <button class="leader-btn" onclick="window.open('https://wolfpack101.com','_blank')">🧭 Compass Adventure (wolfpack101.com)</button>
+    <button class="leader-btn" onclick="window.open('https://scouts101.com','_blank')">🏠 Scouts 101 Hub</button>
+    <button class="leader-btn" onclick="window.open('https://scoutpack101az.com','_blank')">📦 ScoutPack 101 AZ</button>
+    <button class="leader-btn" onclick="window.open('https://azscouts101.com','_blank')">🌵 AZ Scouts 101</button>
+  </div>
+</div>
+
+<!-- ===== BELTS TAB ===== -->
+<div class="tab-panel" id="tab-belts">
+  <div class="section-title">🥋 Wolfpack Belt System</div>
+  <p style="font-size:0.82em; color:rgba(255,248,231,0.6); margin-bottom:16px;">
+    Earn belts as you complete adventures and requirements! Each belt unlocks at a milestone.
+  </p>
+
+  <div id="beltDisplay"></div>
+
+  <div class="section-title" style="margin-top:24px;">🏆 Achievements Unlocked</div>
+  <div id="achievementsList" style="font-size:0.85em; color:rgba(255,248,231,0.7);">
+    Complete adventures to unlock achievements!
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal-box">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <button class="modal-close" onclick="closeModal()">GOT IT!</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p>
+    Wolfpack 101 • Pack 101 Gilbert, AZ<br>
+    <a href="https://wolfpack101.com">wolfpack101.com</a> • 
+    <a href="https://scouts101.com">scouts101.com</a><br>
+    Built with ❤️ for Cub Scouts Everywhere<br>
+    45-Min Course • Stay on trails • Bring water • Buddy system
+  </p>
+</div>
+
+<script>
+// ===== DATA =====
+const ADVENTURES = {
+  required: [
+    {
+      id: 'bobcat',
+      name: 'Bobcat Adventure',
+      icon: '🐱',
+      type: 'Character & Leadership',
+      desc: 'The first required adventure. Get to know your den, learn the Scout Oath and Law, and complete the Protect Yourself Rules.',
+      reqs: [
+        'Get to know members of your den',
+        'Recite the Scout Oath and Scout Law with your den and den leader',
+        'Learn about the Scout Law – demonstrate your understanding of being friendly',
+        'Complete the "How to Protect Your Children from Child Abuse: A Parent\'s Guide"',
+        'Watch the Protect Yourself Rules video for the Bear rank',
+        'Complete the personal space bubble worksheet',
+        'With parent/guardian, set up a family policy for digital devices'
+      ],
+      funIdeas: 'Make it a game! Create Scout Oath flashcards and race your den. Act out each point of the Scout Law in charades. The digital device policy is a great family conversation starter — let your Scout help set the rules!'
+    },
+    {
+      id: 'bear-strong',
+      name: 'Bear Strong',
+      icon: '💪',
+      type: 'Personal Fitness',
+      desc: 'Focus on physical fitness, healthy habits, and understanding how your body works.',
+      reqs: [
+        'Identify common personal safety gear for head, eyes, mouth, hands & feet',
+        'List how each safety item protects you',
+        'Demonstrate the proper use of personal safety gear for an activity',
+        'Make a personal first-aid kit',
+        'Learn about nutrition and healthy eating',
+        'Do a physical fitness activity with your den'
+      ],
+      funIdeas: 'Obstacle course in the backyard! Time each Scout and do best-of-three. Build the first-aid kit together at a den meeting — hit up Dollar Tree for supplies. Bonus: teach the kids to check their own heart rate before and after running.'
+    },
+    {
+      id: 'standing-tall',
+      name: 'Standing Tall',
+      icon: '🧍',
+      type: 'Personal Safety',
+      desc: 'Learn about personal safety, bullying prevention, and how to handle emergencies.',
+      reqs: [
+        'Watch the Protect Yourself Rules video for the Bear rank',
+        'Complete the personal space bubble worksheet',
+        'Learn about and practice the buddy system',
+        'Discuss what to do in an emergency',
+        'Practice calling 911 and what information to provide',
+        'With parent/guardian, set up a family emergency plan'
+      ],
+      funIdeas: 'Role-play emergency scenarios (make it fun, not scary). Create a family emergency contact card your Scout can carry. Practice "what would you do if..." scenarios as a den. Great tie-in to the compass adventure — navigating to safety!'
+    },
+    {
+      id: 'fellowship',
+      name: 'Fellowship',
+      icon: '🤝',
+      type: 'Family & Reverence',
+      desc: 'Explore your family traditions, duty to God, and how to be a good community member.',
+      reqs: [
+        'Discuss with family your family\'s faith traditions or beliefs',
+        'Carry out an act of kindness',
+        'Learn about the Scout Law focus on "Reverent"',
+        'Complete a service project or good turn',
+        'Participate in a family or community activity celebrating your heritage'
+      ],
+      funIdeas: 'Volunteer at a local Gilbert food bank as a den. Plant a tree or do a park cleanup at Riparian Preserve. Acts of kindness bingo — make a card with 10 kind things and check them off over a week.'
+    },
+    {
+      id: 'paws-for-action',
+      name: 'Paws for Action',
+      icon: '🐾',
+      type: 'Citizenship',
+      desc: 'Be a good citizen! Learn about your community, government, and how to help others.',
+      reqs: [
+        'Learn about your local community leaders and what they do',
+        'Participate in a flag ceremony or learn proper flag etiquette',
+        'With your den, visit a community facility (fire station, police, library, etc.)',
+        'Complete a community service project',
+        'Discuss the rights and duties of a citizen'
+      ],
+      funIdeas: 'Gilbert Fire Station tours are FREE — call ahead. Town of Gilbert lets Scouts raise the flag at Town Hall. San Tan Regional Park has volunteer days. Contact your local VFW post for a flag retirement ceremony.'
+    },
+    {
+      id: 'bear-habitat',
+      name: 'Bear Habitat',
+      icon: '🏔️',
+      type: 'Outdoors',
+      desc: 'Get outside! Learn about nature, wildlife habitats, and outdoor skills.',
+      reqs: [
+        'Identify 4 different types of animals and their habitats',
+        'Go on a nature hike and identify plants and animals',
+        'Learn about Leave No Trace principles',
+        'Build or identify an animal habitat (birdhouse, insect hotel, etc.)',
+        'Discuss how weather affects animals and their habitats',
+        'Pack your Cub Scout Six Essentials for an outdoor activity'
+      ],
+      funIdeas: 'Riparian Preserve at Water Ranch is PERFECT for this. Bring binoculars for bird watching. Build insect hotels from scrap wood and pinecones. The compass adventure at wolfpack101.com ties directly into the hike/outdoors component!'
+    }
+  ],
+  elective: [
+    {
+      id: 'fishing',
+      name: 'A Bear Goes Fishing',
+      icon: '🎣',
+      type: 'Elective',
+      desc: 'Learn about fish, fishing regulations, and go on a fishing adventure.',
+      reqs: [
+        'Learn about 3 types of fish in your area',
+        'Learn about local fishing regulations — list 3 regulations and why they exist',
+        'Become familiar with safe use of fishing equipment',
+        'Learn the proper way to attach hook, lure, or fly to the line',
+        'Go on a fishing adventure for 30+ minutes'
+      ],
+      funIdeas: 'Gilbert has stocked urban fishing ponds! Freestone Park and Discovery Park are close. AZ Game & Fish does free kids fishing days. Practice knots at a den meeting first — the improved clinch knot is all they need.'
+    },
+    {
+      id: 'balancing',
+      name: 'Balancing Bears',
+      icon: '⚖️',
+      type: 'Elective',
+      desc: 'Make trail mix, find patterns in nature, and explore math in the outdoors.',
+      reqs: [
+        'Make trail mix using trail mix math',
+        'Identify an animal with a pattern on its appearance',
+        'Investigate how the animal uses its pattern',
+        'Find examples of bilateral symmetry in nature'
+      ],
+      funIdeas: 'Trail mix math: each Scout measures ¼ cup of 4 ingredients. Brings in fractions! Look for Gila Woodpecker markings, rattlesnake patterns, or butterfly wings for symmetry. Take photos and make a nature pattern collage.'
+    },
+    {
+      id: 'baloo-builder',
+      name: 'Baloo the Builder',
+      icon: '🔨',
+      type: 'Elective',
+      desc: 'Build a woodworking project, learn to use tools safely, and finish your creation.',
+      reqs: [
+        'Learn about types of wood and tools used in woodworking',
+        'Practice using a hammer, saw, and other basic tools safely',
+        'Build a useful project from wood',
+        'Apply a finish (stain, lacquer, or paint) to your project',
+        'Show your finished project to your den'
+      ],
+      funIdeas: 'Bird feeders, toolboxes, or small shelves are great projects. Home Depot kids workshops are free on the first Saturday of each month. Lowes does similar events. Let the Scout pick their own paint color!'
+    },
+    {
+      id: 'bears-afloat',
+      name: 'Bears Afloat',
+      icon: '🛶',
+      type: 'Elective',
+      desc: 'Paddle craft adventure — canoe, kayak, or SUP. Must pass BSA swimmer test first.',
+      reqs: [
+        'Pass the BSA swimmer test (before requirements 6 & 7)',
+        'Pick a paddle craft: canoe, kayak, or SUP',
+        'Discuss the role of qualified adult supervision',
+        'Explain safety rules for paddle craft',
+        'Demonstrate how to check and wear a life jacket properly',
+        'Explore how your paddle craft responds to paddle movements',
+        'Have 30+ minutes of paddle time'
+      ],
+      funIdeas: 'Tempe Town Lake and Saguaro Lake both have kayak rentals. Salt River Tubing is fun but doesn\'t count — needs to be paddle craft. REI does group paddle events. Always check Safe Swim Defense requirements!'
+    },
+    {
+      id: 'bears-bikes',
+      name: 'Bears on Bikes',
+      icon: '🚲',
+      type: 'Elective',
+      desc: 'Bike safety, maintenance, and riding skills.',
+      reqs: [
+        'Show how to properly wear a bicycle helmet',
+        'Decide what to wear when riding a bicycle',
+        'Demonstrate proper hand signals',
+        'Demonstrate how to adjust saddle height',
+        'Demonstrate how to operate brakes',
+        'Go on a bike ride with your den or family'
+      ],
+      funIdeas: 'Gilbert has tons of bike paths — the Paseo Trail, Western Canal, and Powerline Trail are all great. Do a bike rodeo at a den meeting with cones and chalk course. Teach basic tire repair — they love getting their hands dirty.'
+    },
+    {
+      id: 'champions-nature',
+      name: 'Champions for Nature',
+      icon: '🌿',
+      type: 'Elective',
+      desc: 'Environmental awareness and conservation projects.',
+      reqs: [
+        'Discover and learn about an environmental issue in your community',
+        'Conduct a service project to help the environment',
+        'Create a plan to continue helping the environment'
+      ],
+      funIdeas: 'Riparian Preserve always needs volunteers. Adopt-a-street in your neighborhood. Build a rain barrel or start a small garden. Gilbert\'s recycling program has great educational resources for kids.'
+    },
+    {
+      id: 'chef-tech',
+      name: 'Chef Tech',
+      icon: '👨‍🍳',
+      type: 'Elective',
+      desc: 'Cooking skills, food safety, and outdoor cooking.',
+      reqs: [
+        'Learn about food safety and proper hand washing',
+        'Plan and cook a nutritious meal for your den or family',
+        'Learn about kitchen tools and how to use them safely',
+        'Cook a recipe outdoors (campfire, dutch oven, etc.)'
+      ],
+      funIdeas: 'Foil packet meals on a charcoal grill — each Scout builds their own. S\'mores are NOT a meal but are mandatory dessert. Dutch oven cobbler is shockingly easy and kids go crazy for it. Practice knife safety with butter knives and bananas first.'
+    },
+    {
+      id: 'critter-care',
+      name: 'Critter Care',
+      icon: '🐾',
+      type: 'Elective',
+      desc: 'Learn about animals, pet care, and wildlife.',
+      reqs: [
+        'Learn about a pet or animal and its needs',
+        'Help care for a pet or volunteer at an animal shelter',
+        'Create an animal habitat or feeding station',
+        'Learn about local wildlife and how to observe safely'
+      ],
+      funIdeas: 'Arizona Humane Society allows group visits for Scouts. Build bird feeders for the backyard. Wildlife World Zoo in Litchfield Park does Scout programs. Night hikes to look for javelinas, rabbits, and owls!'
+    },
+    {
+      id: 'forensics',
+      name: 'Forensics',
+      icon: '🔍',
+      type: 'Elective',
+      desc: 'Crime scene investigation, fingerprinting, and observation skills.',
+      reqs: [
+        'Talk with someone who works in forensics or law enforcement',
+        'Examine and analyze fingerprints',
+        'Investigate a mock crime scene',
+        'Learn about evidence collection and preservation'
+      ],
+      funIdeas: 'Gilbert PD does community outreach — ask about a den visit. Set up a mock crime scene in the backyard with clues. Fingerprinting with ink pads is cheap and kids love it. Watch appropriate forensics videos together.'
+    },
+    {
+      id: 'lets-camp',
+      name: "Let's Camp",
+      icon: '⛺',
+      type: 'Elective',
+      desc: 'Camping skills, tent setup, and overnight adventures.',
+      reqs: [
+        'Pack your Cub Scout Six Essentials for the campout',
+        'Show the personal items you need for your campout',
+        'Help set up a tent and explain why you picked the spot',
+        'Attend a council/district overnight camp or pack campout',
+        'Learn to tie two half hitches (optional)',
+        'Learn to read a thermometer and barometer (optional)'
+      ],
+      funIdeas: 'Lost Dutchman State Park, Usery Mountain, and McDowell Mountain Regional Park are all close to Gilbert. Backyard campouts count for practice! Pack meeting campouts are the best — potluck dinner + campfire.'
+    },
+    {
+      id: 'marble-madness',
+      name: 'Marble Madness',
+      icon: '🔵',
+      type: 'Elective',
+      desc: 'Marble games, racetrack building, and good old-fashioned fun.',
+      reqs: [
+        'Make a marble bag',
+        'Learn 5 words used when talking about marbles',
+        'Play 3 different marble games',
+        'Build a marble racetrack with at least 2 lanes',
+        'Build a marble maze'
+      ],
+      funIdeas: 'Pool noodles cut in half make amazing marble tracks! Use cardboard boxes for the maze. Teach them "Ringer," "Bounce Eye," and "Lagging." Marble terminology: shooter, mib, taw, knuckle down, lag line.'
+    },
+    {
+      id: 'race-time',
+      name: 'Race Time',
+      icon: '🏎️',
+      type: 'Elective',
+      desc: 'Pinewood Derby or Raingutter Regatta — build, race, and show sportsmanship.',
+      reqs: [
+        'With an adult, build a Pinewood Derby car or Raingutter Regatta boat',
+        'Learn the rules of the race',
+        'Identify how to increase the speed of your vehicle',
+        'Discuss good sportsmanship with your den',
+        'Participate in a Pinewood Derby or Raingutter Regatta'
+      ],
+      funIdeas: 'Graphite on the axles, polish the nail heads, and alignment is everything. Let the Scout do the cutting (with help). Design sessions at den meetings build hype. Post-race trophy ceremony makes everyone feel like a winner.'
+    },
+    {
+      id: 'roaring-laughter',
+      name: 'Roaring Laughter',
+      icon: '😂',
+      type: 'Elective',
+      desc: 'Learn jokes, perform a skit, and bring laughter to your pack.',
+      reqs: [
+        'Learn and perform a skit with your den',
+        'Learn and share 2 jokes with your den',
+        'Work with your den to create a puppet show or skit',
+        'Practice your presentation skills'
+      ],
+      funIdeas: 'Campfire skits are the best! "The Viper" and "The Lumberjack" are classics. Make sock puppets at a den meeting. Scout joke format: "What do you call a bear with no teeth? A gummy bear!" Den talent show at a pack meeting.'
+    },
+    {
+      id: 'salmon-run',
+      name: 'Salmon Run',
+      icon: '🐟',
+      type: 'Elective',
+      desc: 'Physical fitness games, relay races, and outdoor activities.',
+      reqs: [
+        'Play 2 outdoor games with your den',
+        'Participate in a relay race',
+        'Do a physical fitness challenge',
+        'Learn about good sportsmanship'
+      ],
+      funIdeas: 'Capture the Flag, Sharks and Minnows, Ultimate Frisbee. Relay races with Scout skills: tie a knot, run to the cone, untie it, run back. Water balloon toss on hot Gilbert days. Fitness challenge: pushups, sit-ups, run — track improvement over the year.'
+    },
+    {
+      id: 'summertime-fun',
+      name: 'Summertime Fun',
+      icon: '☀️',
+      type: 'Elective',
+      desc: 'Stay active during May through August with Cub Scout activities.',
+      reqs: [
+        'During May through August, participate in a total of 3 Cub Scout activities'
+      ],
+      funIdeas: 'Summer day camps, swim parties, hiking (early morning in AZ!), fishing at urban lakes, star gazing at Usery Mountain, or a trip to the Arizona Science Center. Beat the heat with indoor activities: bowling, museums, or cooking.'
+    },
+    {
+      id: 'super-science',
+      name: 'Super Science',
+      icon: '🔬',
+      type: 'Elective',
+      desc: 'Scientific method, experiments, and discovery.',
+      reqs: [
+        'Ask a question (What do you want to discover?)',
+        'Do research (What have other scientists learned?)',
+        'Make a hypothesis (a good guess at the answer)',
+        'Test your hypothesis with an experiment',
+        'Decide whether your hypothesis was supported',
+        'Share what you discovered'
+      ],
+      funIdeas: 'Mentos + Diet Coke (outside!). Baking soda volcanoes never get old. Static electricity with balloons. Sink or float experiments in a kiddie pool. Color-morphing milk with dish soap and food coloring. Document everything with photos!'
+    },
+    {
+      id: 'whittling',
+      name: 'Whittling',
+      icon: '🪵',
+      type: 'Elective',
+      desc: 'Knife safety, carving skills, and creating with a pocketknife.',
+      reqs: [
+        'Read, understand, and promise to follow the "Cub Scout Knife Safety Rules"',
+        'Demonstrate the knife safety circle',
+        'Demonstrate how to care for and use your pocketknife safely',
+        'Make 2 carvings with a pocket knife'
+      ],
+      funIdeas: 'Start with soap carving before moving to wood. The blood circle is REAL — demonstrate it seriously. Balsa wood is softer and easier for beginners. Whittling a simple walking stick is a great first project. Always cut AWAY from your body!'
+    }
+  ],
+  special: [
+    {
+      id: 'archery',
+      name: 'Archery',
+      icon: '🏹',
+      type: 'Special Elective (Qualified Instructor Required)',
+      desc: 'Learn archery safety, equipment, and shooting techniques at an approved range.',
+      reqs: [
+        'Identify and wear appropriate safety gear',
+        'Recite archery range safety rules and whistle commands',
+        'Demonstrate proper range commands',
+        'Identify main parts of your shooting equipment and how to use them',
+        'Demonstrate proper stance and shooting techniques',
+        'Shoot 5 arrows at a target, repeat 3 times, improve your score',
+        'Shoot at least 15 arrows',
+        'Demonstrate how to safely retrieve your arrows'
+      ],
+      funIdeas: 'Ben Avery Shooting Facility near Phoenix has youth programs. Many council camps offer archery during day camp. Some Scout stores have indoor ranges. NEVER do this without a certified range officer!'
+    },
+    {
+      id: 'slingshot',
+      name: 'Slingshot',
+      icon: '🎯',
+      type: 'Special Elective (Qualified Instructor Required)',
+      desc: 'Slingshot safety and marksmanship at approved events.',
+      reqs: [
+        'Learn safety rules for slingshot use',
+        'Demonstrate proper slingshot technique',
+        'Hit targets at various distances',
+        'Show how to safely set up and take down a slingshot range'
+      ],
+      funIdeas: 'Council day camps and camporees are the best place for this. DIY targets with cans and cardboard. Always have a solid backstop. Some packs do this at their annual campout with a certified instructor.'
+    },
+    {
+      id: 'bb-guns',
+      name: 'BB Guns',
+      icon: '🔫',
+      type: 'Special Elective (Qualified Instructor Required)',
+      desc: 'BB gun safety and marksmanship — only at council-approved events.',
+      reqs: [
+        'Learn and recite BB gun range safety rules',
+        'Demonstrate proper BB gun handling',
+        'Identify parts of a BB gun',
+        'Demonstrate proper shooting stance and technique',
+        'Shoot at targets following range officer commands'
+      ],
+      funIdeas: 'Council camps during summer are your best bet. Cub Scout day camp usually has a BB gun range. Grand Canyon Council has great shooting sports programs. This is ALWAYS supervised by a certified NRA instructor.'
+    }
+  ]
+};
+
+const SAFETY_DATA = [
+  { title: 'Youth Protection & Adult Leadership', desc: 'Two-deep leadership required at ALL times. No one-on-one contact between adults and youth. All adults must complete Youth Protection Training before participating.', link: 'https://www.scouting.org/health-and-safety/gss/gss01/' },
+  { title: 'Aquatics Safety', desc: 'Safe Swim Defense and Safety Afloat must be followed. Qualified supervision, ability groups, and buddy system required. BSA swimmer test before deep water activities.', link: 'https://www.scouting.org/health-and-safety/gss/gss02/' },
+  { title: 'Camping Safety', desc: 'Cub Scout camping requires council/district approval or pack-organized events. Weather awareness, hazard tree identification, and lightning safety protocols required.', link: 'https://www.scouting.org/health-and-safety/gss/gss03/' },
+  { title: 'Medical & First Aid', desc: 'Annual Health and Medical Record required. First aid kit must be present. Know the location of nearest medical facility. Medication policies must be followed.', link: 'https://www.scouting.org/health-and-safety/gss/gss05/' },
+  { title: 'Sports & Activities', desc: 'Shooting sports require certified instructors. Knife safety rules (blood circle). Proper safety gear for all activities. Know prohibited activities list.', link: 'https://www.scouting.org/health-and-safety/gss/gss08/' },
+  { title: 'Transportation', desc: 'Proper vehicle maintenance, seat belts required, age-appropriate car seats. Driver must be 21+ with valid license. No texting/calling while driving.', link: 'https://www.scouting.org/health-and-safety/gss/gss11/' },
+  { title: 'Animal & Insect Hazards', desc: 'Be aware of local hazards (scorpions, rattlesnakes, Gila monsters in AZ!). Shake out shoes and sleeping bags. Know first aid for bites and stings.', link: 'https://www.scouting.org/health-and-safety/gss/gss13/' },
+  { title: 'Incident Reporting', desc: 'All incidents must be reported. Near-miss reporting is encouraged. Use the BSA incident reporting tool. Document everything.', link: 'https://www.scouting.org/health-and-safety/gss/gss14/' }
+];
+
+const JOKES = [
+  { q: "Why did the Cub Scout bring a ladder to the meeting?", a: "Because he wanted to reach new heights in Scouting!" },
+  { q: "What do you call a bear with no teeth?", a: "A gummy bear! 🐻" },
+  { q: "Why don't Scouts ever get lost?", a: "Because they always take the right path!" },
+  { q: "What's a Scout's favorite type of music?", a: "Rock and TRAIL! 🎸" },
+  { q: "Why did the Scout bring rope to school?", a: "In case the teacher said 'tie up any loose ends!'" },
+  { q: "What do you call a sleeping dinosaur?", a: "A dino-SNORE! Perfect for campfire stories." },
+  { q: "Why are camping jokes so funny?", a: "Because they're always IN TENTS! ⛺" },
+  { q: "What do Scouts eat for breakfast?", a: "Anything they can BEAR!" },
+  { q: "How do trees get on the internet?", a: "They LOG in! 🪵" },
+  { q: "What did the compass say to the map?", a: "You're going in the wrong direction — let me POINT it out!" }
+];
+
+const TRIVIA = [
+  { q: "What year was the Boy Scouts of America founded?", a: "1910" },
+  { q: "How many points does the Scout Law have?", a: "12 points" },
+  { q: "What does 'Webelos' stand for?", a: "We'll Be Loyal Scouts" },
+  { q: "What is the Cub Scout motto?", a: "Do Your Best" },
+  { q: "What is the highest rank in Cub Scouting?", a: "Arrow of Light" }
+];
+
+const SONGS = [
+  "🎵 'On Top of Spaghetti' — Classic campfire song everyone knows!",
+  "🎵 'The Ants Go Marching' — Great for hiking and line songs!",
+  "🎵 'Boom Chicka Boom' — Call and response, the louder the better!",
+  "🎵 'Baby Shark' Scout Edition — 'Baby Scout, doo doo doo doo doo doo!'",
+  "🎵 'Head, Shoulders, Knees and Toes' — Speed it up each round!",
+  "🎵 'If You're Happy and You Know It' — Add Scout actions!",
+  "🎵 'Taps' — For closing. Teach them the words, it's powerful."
+];
+
+const CHEERS = [
+  "🐺 WOLFPACK HOWL: Everyone tilts head back and howls! AWOOOOOO!",
+  "👏 THE CLAPPER: Leader says 'If you can hear me, clap once!' then twice, then three times!",
+  "🐻 BEAR GROWL: Everyone growls like a bear, getting louder each time!",
+  "🌟 SHOOTING STAR: Everyone says 'WHOOOOSH!' and traces a star in the air!",
+  "🔥 CAMPFIRE CRACKLE: Everyone rubs hands together and goes 'crackle crackle POP!'",
+  "🎒 PACK IT UP: Leader says 'PACK!' Den says 'ONE-OH-ONE!' 3 times, getting louder!"
+];
+
+const NATURE_FACTS = [
+  "🦎 Gilbert's Riparian Preserve has over 300 species of birds! It's one of the best birding spots in Arizona.",
+  "🌵 The Saguaro cactus can live for 200 years and doesn't grow its first arm until it's about 75 years old!",
+  "🦅 Harris's Hawks in Arizona are the only raptors in the world that hunt in packs — just like wolves!",
+  "🏜️ Gilbert was once the 'Hay Shipping Capital of the World' before it became one of the fastest-growing cities in AZ.",
+  "🦂 Arizona bark scorpions glow under UV light! Take a blacklight on a night hike (carefully!) to spot them.",
+  "🐰 Desert cottontails can run up to 20 mph and make up a huge part of the Gilbert desert ecosystem.",
+  "🌡️ The hottest temperature ever recorded in Gilbert was 122°F. That's why we hike EARLY in summer!"
+];
+
+const BELTS = [
+  { name: 'White', color: '#FFFFFF', req: 'Start your journey', threshold: 0 },
+  { name: 'Yellow', color: '#FFD700', req: 'Complete 5 requirements', threshold: 5 },
+  { name: 'Orange', color: '#FF8C00', req: 'Complete 10 requirements', threshold: 10 },
+  { name: 'Green', color: '#27AE60', req: 'Complete 1 adventure', threshold: 'adv1' },
+  { name: 'Blue', color: '#2980B9', req: 'Complete 3 adventures', threshold: 'adv3' },
+  { name: 'Red', color: '#C0392B', req: 'Complete 5 adventures', threshold: 'adv5' },
+  { name: 'Brown', color: '#795548', req: 'Complete all required', threshold: 'allreq' },
+  { name: 'Black', color: '#1A1A1A', req: 'Earn Bear Badge!', threshold: 'bear' }
+];
+
+// ===== STORAGE =====
+function getState() {
+  try {
+    const s = localStorage.getItem('wolfpack101_state');
+    return s ? JSON.parse(s) : {};
+  } catch(e) {
+    return {};
+  }
+}
+
+function saveState(state) {
+  try {
+    localStorage.setItem('wolfpack101_state', JSON.stringify(state));
+  } catch(e) {
+    console.warn('Storage not available');
+  }
+}
+
+function isReqChecked(adventureId, reqIdx) {
+  const state = getState();
+  return state[adventureId] && state[adventureId][reqIdx];
+}
+
+function toggleReq(adventureId, reqIdx) {
+  const state = getState();
+  if (!state[adventureId]) state[adventureId] = {};
+  state[adventureId][reqIdx] = !state[adventureId][reqIdx];
+  saveState(state);
+  updateUI();
+}
+
+function isAdventureComplete(adventure) {
+  const state = getState();
+  const advState = state[adventure.id] || {};
+  return adventure.reqs.every((_, i) => advState[i]);
+}
+
+// ===== RENDER =====
+function renderAdventures() {
+  renderAdventureList('required-adventures', ADVENTURES.required);
+  renderAdventureList('elective-adventures', ADVENTURES.elective);
+  renderAdventureList('special-adventures', ADVENTURES.special);
+}
+
+function renderAdventureList(containerId, adventures) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = adventures.map(adv => {
+    const complete = isAdventureComplete(adv);
+    const state = getState();
+    const advState = state[adv.id] || {};
+    const doneCount = adv.reqs.filter((_, i) => advState[i]).length;
+
+    return `
+      <div class="adventure-card ${complete ? 'completed' : ''}" id="card-${adv.id}">
+        <div class="adventure-header" onclick="toggleExpand('${adv.id}')">
+          <div class="adventure-icon">${adv.icon}</div>
+          <div class="adventure-info">
+            <div class="adventure-name">${adv.name}</div>
+            <div class="adventure-type">${adv.type} • ${doneCount}/${adv.reqs.length}</div>
+          </div>
+          <div class="adventure-check" onclick="event.stopPropagation(); markAdventureComplete('${adv.id}')">${complete ? '✓' : ''}</div>
+          <div class="adventure-chevron">▼</div>
+        </div>
+        <div class="adventure-body">
+          <div class="adventure-desc">${adv.desc}</div>
+          <ul class="req-list">
+            ${adv.reqs.map((req, i) => {
+              const checked = advState[i];
+              return `
+                <li class="req-item">
+                  <div class="req-check ${checked ? 'checked' : ''}" onclick="toggleReq('${adv.id}', ${i})">${checked ? '✓' : ''}</div>
+                  <span class="req-text ${checked ? 'done' : ''}">${req}</span>
+                </li>`;
+            }).join('')}
+          </ul>
+          ${adv.funIdeas ? `
+            <div class="fun-ideas">
+              <h4>💡 Wolfpack Fun Ideas</h4>
+              <p>${adv.funIdeas}</p>
+            </div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderSafety() {
+  document.getElementById('safety-cards').innerHTML = SAFETY_DATA.map(s => `
+    <div class="safety-card">
+      <h4>🔴 ${s.title}</h4>
+      <p>${s.desc}</p>
+      <a class="safety-link" href="${s.link}" target="_blank">Read Full Guidelines →</a>
+    </div>
+  `).join('');
+}
+
+function renderBelts() {
+  const state = getState();
+  const totalReqs = countTotalReqs(state);
+  const totalAdvs = countTotalAdventures();
+  const reqAdvs = countRequiredAdventures();
+
+  const allRequired = ADVENTURES.required.every(a => isAdventureComplete(a));
+  const bearEarned = allRequired && ADVENTURES.elective.filter(a => isAdventureComplete(a)).length >= 2;
+
+  document.getElementById('beltDisplay').innerHTML = BELTS.map(belt => {
+    let earned = false;
+    if (typeof belt.threshold === 'number') {
+      earned = totalReqs >= belt.threshold;
+    } else if (belt.threshold === 'adv1') earned = totalAdvs >= 1;
+    else if (belt.threshold === 'adv3') earned = totalAdvs >= 3;
+    else if (belt.threshold === 'adv5') earned = totalAdvs >= 5;
+    else if (belt.threshold === 'allreq') earned = allRequired;
+    else if (belt.threshold === 'bear') earned = bearEarned;
+
+    return `
+      <div style="display:flex; align-items:center; gap:14px; padding:12px; margin-bottom:8px; 
+        background:${earned ? 'rgba(39,174,96,0.08)' : 'rgba(255,255,255,0.02)'}; 
+        border:1px solid ${earned ? 'var(--green)' : 'rgba(255,255,255,0.05)'}; border-radius:10px;">
+        <div style="width:50px; height:16px; border-radius:8px; background:${belt.color}; 
+          border:1px solid rgba(255,255,255,0.2); ${earned ? 'box-shadow:0 0 10px ' + belt.color + '40' : 'opacity:0.3'}; flex-shrink:0;"></div>
+        <div style="flex:1;">
+          <div style="font-family:'Oswald',sans-serif; font-size:0.9em; color:${earned ? 'var(--gold)' : 'rgba(255,248,231,0.4)'};">${belt.name} Belt</div>
+          <div style="font-size:0.7em; color:rgba(255,248,231,0.4);">${belt.req}</div>
+        </div>
+        <div style="font-size:1.2em;">${earned ? '✅' : '🔒'}</div>
+      </div>`;
+  }).join('');
+
+  // Achievements
+  const achievements = [];
+  if (totalReqs >= 1) achievements.push('🌟 First Requirement — You started the journey!');
+  if (totalAdvs >= 1) achievements.push('🏕️ First Adventure Complete!');
+  if (totalAdvs >= 3) achievements.push('🔥 Three Adventures Down — You\'re on fire!');
+  if (totalAdvs >= 5) achievements.push('⚡ Five Adventures — Almost there!');
+  if (allRequired) achievements.push('🎖️ All Required Adventures Complete!');
+  if (bearEarned) achievements.push('🐻 BEAR BADGE EARNED! Congratulations, Scout!');
+
+  // Check specific completions
+  const state2 = getState();
+  if (state2['fishing'] && Object.values(state2['fishing']).some(v => v)) achievements.push('🎣 Gone Fishin\'!');
+  if (isAdventureComplete({id:'whittling', reqs:ADVENTURES.elective.find(a=>a.id==='whittling')?.reqs||[]})) achievements.push('🔪 Whittling Master!');
+  if (isAdventureComplete({id:'lets-camp', reqs:ADVENTURES.elective.find(a=>a.id==='lets-camp')?.reqs||[]})) achievements.push('⛺ Happy Camper!');
+  if (isAdventureComplete({id:'archery', reqs:ADVENTURES.special.find(a=>a.id==='archery')?.reqs||[]})) achievements.push('🏹 Sharpshooter!');
+
+  document.getElementById('achievementsList').innerHTML = achievements.length > 0 
+    ? achievements.map(a => `<div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.04);">${a}</div>`).join('')
+    : '<p style="opacity:0.5;">Complete adventures to unlock achievements!</p>';
+}
+
+function countTotalReqs(state) {
+  let count = 0;
+  for (const advId in state) {
+    for (const reqIdx in state[advId]) {
+      if (state[advId][reqIdx]) count++;
+    }
+  }
+  return count;
+}
+
+function countTotalAdventures() {
+  return [...ADVENTURES.required, ...ADVENTURES.elective, ...ADVENTURES.special]
+    .filter(a => isAdventureComplete(a)).length;
+}
+
+function countRequiredAdventures() {
+  return ADVENTURES.required.filter(a => isAdventureComplete(a)).length;
+}
+
+function updateUI() {
+  renderAdventures();
+  renderBelts();
+  updateProgress();
+  updateCompletedLog();
+}
+
+function updateProgress() {
+  const state = getState();
+  const reqDone = ADVENTURES.required.filter(a => isAdventureComplete(a)).length;
+  const elecDone = ADVENTURES.elective.filter(a => isAdventureComplete(a)).length;
+  const specDone = ADVENTURES.special.filter(a => isAdventureComplete(a)).length;
+  const totalDone = reqDone + elecDone + specDone;
+  const totalReqs = countTotalReqs(state);
+
+  // Bear badge: 6 required + 2 elective
+  const needed = 8;
+  const progress = Math.min(100, Math.round(((Math.min(reqDone, 6) + Math.min(elecDone + specDone, 2)) / needed) * 100));
+
+  document.getElementById('progressBar').style.width = progress + '%';
+  document.getElementById('progressPct').textContent = progress + '%';
+  document.getElementById('statRequired').textContent = reqDone + '/6';
+  document.getElementById('statElective').textContent = Math.min(elecDone + specDone, 2) + '/2';
+  document.getElementById('statTotal').textContent = totalDone;
+  document.getElementById('statReqs').textContent = totalReqs;
+
+  if (progress === 100) {
+    document.querySelector('.rank-icon').classList.add('celebration');
+  }
+}
+
+function updateCompletedLog() {
+  const completed = [...ADVENTURES.required, ...ADVENTURES.elective, ...ADVENTURES.special]
+    .filter(a => isAdventureComplete(a));
+  
+  const el = document.getElementById('completedLog');
+  if (completed.length === 0) {
+    el.innerHTML = '<p style="opacity:0.5;">No adventures completed yet. Get out there, Scouts!</p>';
+  } else {
+    el.innerHTML = completed.map(a => 
+      `<div style="padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.04);">✅ ${a.icon} ${a.name}</div>`
+    ).join('');
+  }
+}
+
+// ===== INTERACTIONS =====
+function toggleExpand(id) {
+  const card = document.getElementById('card-' + id);
+  card.classList.toggle('expanded');
+}
+
+function markAdventureComplete(id) {
+  const allAdvs = [...ADVENTURES.required, ...ADVENTURES.elective, ...ADVENTURES.special];
+  const adv = allAdvs.find(a => a.id === id);
+  if (!adv) return;
+
+  const state = getState();
+  if (!state[id]) state[id] = {};
+  
+  const allDone = adv.reqs.every((_, i) => state[id][i]);
+  adv.reqs.forEach((_, i) => { state[id][i] = !allDone; });
+  saveState(state);
+  updateUI();
+}
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  });
+});
+
+// JOKE
+function loadJoke() {
+  const j = JOKES[Math.floor(Math.random() * JOKES.length)];
+  document.getElementById('jokeQ').textContent = j.q;
+  document.getElementById('jokeA').textContent = j.a;
+  document.getElementById('jokeA').style.display = 'none';
+  document.getElementById('jokeBtn').style.display = '';
+}
+function revealJoke() {
+  document.getElementById('jokeA').style.display = 'block';
+  document.getElementById('jokeBtn').style.display = 'none';
+}
+
+// MODALS
+function showModal(type) {
+  const title = document.getElementById('modalTitle');
+  const body = document.getElementById('modalBody');
+  
+  if (type === 'scoutTrivia') {
+    const t = TRIVIA[Math.floor(Math.random() * TRIVIA.length)];
+    title.textContent = '🧠 Scout Trivia';
+    body.innerHTML = `<p style="font-size:1.1em; margin-bottom:16px;"><strong>${t.q}</strong></p><p style="color:var(--gold); font-family:'Permanent Marker',cursive; font-size:1.2em;">${t.a}</p>`;
+  } else if (type === 'campfireSong') {
+    const s = SONGS[Math.floor(Math.random() * SONGS.length)];
+    title.textContent = '🔥 Campfire Song';
+    body.innerHTML = `<p>${s}</p>`;
+  } else if (type === 'scoutCheer') {
+    const c = CHEERS[Math.floor(Math.random() * CHEERS.length)];
+    title.textContent = '📢 Scout Cheer';
+    body.innerHTML = `<p>${c}</p>`;
+  } else if (type === 'natureFact') {
+    const f = NATURE_FACTS[Math.floor(Math.random() * NATURE_FACTS.length)];
+    title.textContent = '🌵 Arizona Nature Fact';
+    body.innerHTML = `<p>${f}</p>`;
+  } else if (type === 'meetingPlan') {
+    title.textContent = '📝 Den Meeting Planner';
+    body.innerHTML = `<p>Quick Bear Den Meeting Template:</p>
+      <div style="text-align:left; font-size:0.85em; line-height:1.8; margin-top:10px;">
+        <strong>Opening (5 min):</strong> Flag ceremony + Scout Oath & Law<br>
+        <strong>Activity 1 (15 min):</strong> Work on adventure requirement<br>
+        <strong>Game (10 min):</strong> Active game related to adventure<br>
+        <strong>Activity 2 (15 min):</strong> Continue adventure or craft<br>
+        <strong>Closing (5 min):</strong> Announcements + Scout handshake<br>
+        <br><strong>Total: ~50 minutes</strong>
+      </div>`;
+  }
+  
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// EXPORT
+function exportProgress() {
+  const state = getState();
+  const lines = ['WOLFPACK 101 — BEAR RANK PROGRESS REPORT', 'Pack 101 • Gilbert, AZ', '=' .repeat(40), ''];
+  
+  const allAdvs = [...ADVENTURES.required, ...ADVENTURES.elective, ...ADVENTURES.special];
+  allAdvs.forEach(adv => {
+    const advState = state[adv.id] || {};
+    const done = adv.reqs.filter((_, i) => advState[i]).length;
+    const complete = done === adv.reqs.length;
+    lines.push(`${complete ? '✅' : '⬜'} ${adv.name} (${done}/${adv.reqs.length})`);
+    adv.reqs.forEach((req, i) => {
+      lines.push(`  ${advState[i] ? '☑' : '☐'} ${req}`);
+    });
+    lines.push('');
+  });
+
+  const blob = new Blob([lines.join('\n')], {type: 'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wolfpack101-progress.txt';
+  a.click();
+}
+
+function resetProgress() {
+  if (confirm('Are you sure you want to reset ALL progress? This cannot be undone!')) {
+    if (confirm('REALLY sure? All checkboxes will be cleared!')) {
+      try { localStorage.removeItem('wolfpack101_state'); } catch(e) {}
+      updateUI();
+      showModal('scoutCheer');
+    }
+  }
+}
+
+// ===== INIT =====
+renderAdventures();
+renderSafety();
+renderBelts();
+updateProgress();
+updateCompletedLog();
+loadJoke();
+</script>
+</body>
+</html>
